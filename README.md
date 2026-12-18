@@ -63,27 +63,15 @@ giây.
 
 ## Kiểm thử tài khoản và đặt lịch
 
-Nhập thông tin hai tài khoản vào biến môi trường của PowerShell hiện tại; không
-lưu mật khẩu vào mã nguồn hoặc commit vào repository:
+Điền email và mật khẩu tài khoản thành viên/cán bộ trong file `.env` ở thư mục
+này (tham khảo `.env.example`). Pytest tự nạp file này khi khởi chạy. Không commit
+file `.env` hoặc chia sẻ mật khẩu:
 
-```powershell
-$env:TLU_LAB_MEMBER_EMAIL = Read-Host "Email tài khoản thành viên"
-$env:TLU_LAB_ADMIN_EMAIL = Read-Host "Email tài khoản cán bộ"
-function Set-SecretEnvironmentVariable($Name, $Prompt) {
-    $secure = Read-Host $Prompt -AsSecureString
-    $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
-    try {
-        [Environment]::SetEnvironmentVariable(
-            $Name,
-            [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer),
-            "Process"
-        )
-    } finally {
-        [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer)
-    }
-}
-Set-SecretEnvironmentVariable "TLU_LAB_MEMBER_PASSWORD" "Mật khẩu tài khoản thành viên"
-Set-SecretEnvironmentVariable "TLU_LAB_ADMIN_PASSWORD" "Mật khẩu tài khoản cán bộ"
+```dotenv
+TLU_LAB_MEMBER_EMAIL=your-member-email
+TLU_LAB_MEMBER_PASSWORD=your-member-password
+TLU_LAB_ADMIN_EMAIL=your-admin-email
+TLU_LAB_ADMIN_PASSWORD=your-admin-password
 ```
 
 Chạy kiểm thử đăng nhập và kiểm tra trang quản trị:

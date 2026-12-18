@@ -1,10 +1,14 @@
 import os
 import time
+from pathlib import Path
 
 import pytest
+from dotenv import load_dotenv
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.edge.options import Options as EdgeOptions
+
+load_dotenv(Path(__file__).parent / ".env")
 
 
 @pytest.fixture
@@ -14,7 +18,7 @@ def base_url() -> str:
 
 @pytest.fixture
 def browser():
-    browser_name = os.getenv("SELENIUM_BROWSER", "chrome").strip().lower()
+    browser_name = os.getenv("SELENIUM_BROWSER", "edge").strip().lower()
     headless = os.getenv("SELENIUM_HEADLESS", "0").lower() not in {
         "0",
         "false",
